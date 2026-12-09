@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='meufut-shell-v5.1',ASSETS=['/index.html','/manifest.webmanifest','/meufut-icon-192-v2.png','/meufut-icon-512-v2.png'];
+const CACHE='meufut-shell-v5.1.1',ASSETS=['/index.html','/manifest.webmanifest','/meufut-icon-192-v2.png','/meufut-icon-512-v2.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(ASSETS.map(p=>new Request(p,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('meufut-shell-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{const req=event.request,u=new URL(req.url);if(req.method!=='GET'||u.origin!==self.location.origin)return;
